@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Abdullah — Accounting & Finance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16283F;
+    --ink-soft:#2C4160;
+    --green:#2F6F52;
+    --green-deep:#204A38;
+    --paper:#FAFAF7;
+    --stripe:#E7F0E9;
+    --stripe-line:#CFE0D5;
+    --gold:#B8892B;
+    --slate:#5B6472;
+    --line:#D8D3C4;
+    --card:#FFFFFF;
+    --max:920px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,247,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--max); margin:0 auto; padding:14px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.05rem; letter-spacing:0.02em;
+    color:var(--ink);
+  }
+  .nav-mark span{color:var(--green);}
+  .nav-links{display:flex; gap:26px; list-style:none; margin:0; padding:0;}
+  .nav-links a{
+    font-family:'IBM Plex Mono', monospace; font-size:0.74rem; letter-spacing:0.08em;
+    text-transform:uppercase; text-decoration:none; color:var(--slate);
+    padding:4px 2px; border-bottom:1px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{color:var(--green); border-bottom-color:var(--green);}
+  .nav-toggle{display:none;}
+
+  @media (max-width:720px){
+    .nav-links{display:none;}
+  }
+
+  /* HERO */
+  .hero{padding:76px 0 40px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:0.78rem; letter-spacing:0.16em;
+    text-transform:uppercase; color:var(--green-deep); margin:0 0 18px;
+  }
+  .eyebrow::before{content:"§ "; color:var(--gold);}
+  h1.name{
+    font-family:'Fraunces', serif; font-weight:600; font-size:clamp(2.4rem, 6vw, 3.6rem);
+    line-height:1.05; margin:0 0 10px; color:var(--ink);
+  }
+  .role{
+    font-family:'Fraunces', serif; font-style:italic; font-weight:400;
+    font-size:clamp(1.05rem, 2.4vw, 1.35rem); color:var(--green-deep); margin:0 0 28px;
+  }
+
+  /* LEDGER CARD - signature element */
+  .ledger-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:4px solid var(--green);
+    border-radius:2px;
+    padding:30px 34px;
+    box-shadow:0 18px 40px -28px rgba(22,40,63,0.35);
+  }
+  .ledger-title{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--slate); margin:0 0 20px;
+    display:flex; justify-content:space-between; align-items:baseline;
+  }
+  .ledger-title .ref{color:var(--gold);}
+  .ledger-row{
+    display:flex; align-items:baseline; gap:8px;
+    padding:9px 0;
+    border-bottom:1px dashed var(--stripe-line);
+    font-size:0.96rem;
+  }
+  .ledger-row:last-child{border-bottom:none;}
+  .ledger-label{color:var(--slate); white-space:nowrap; flex-shrink:0;}
+  .ledger-dots{
+    flex:1; border-bottom:1px dotted #B9B2A0; margin-bottom:5px; min-width:20px;
+  }
+  .ledger-value{
+    font-family:'IBM Plex Mono', monospace; font-weight:500; white-space:nowrap; color:var(--ink);
+  }
+  .ledger-value a{text-decoration:none; border-bottom:1px solid var(--green); color:var(--green-deep);}
+  .ledger-value a:hover{color:var(--gold); border-bottom-color:var(--gold);}
+
+  .hero-actions{margin-top:26px; display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    font-family:'IBM Plex Mono', monospace; font-size:0.8rem; letter-spacing:0.05em;
+    text-decoration:none; padding:11px 20px; border-radius:2px; border:1px solid var(--ink);
+    color:var(--ink); transition:background .15s ease, color .15s ease;
+  }
+  .btn.primary{background:var(--green); border-color:var(--green); color:#fff;}
+  .btn.primary:hover, .btn.primary:focus-visible{background:var(--green-deep); border-color:var(--green-deep);}
+  .btn.ghost:hover, .btn.ghost:focus-visible{background:var(--ink); color:#fff;}
+
+  /* SECTION shell */
+  section{padding:56px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:30px;}
+  .sec-num{font-family:'IBM Plex Mono', monospace; color:var(--gold); font-size:0.85rem;}
+  h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:1.6rem; margin:0; color:var(--ink);
+  }
+  .sec-rule{flex:1; height:1px; background:var(--line);}
+
+  p.lede{max-width:64ch; color:var(--ink-soft); font-size:1.02rem;}
+
+  /* EDUCATION timeline */
+  .edu-row{
+    display:grid; grid-template-columns:110px 1fr auto; gap:18px; align-items:start;
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .edu-row:last-child{border-bottom:none;}
+  .edu-date{font-family:'IBM Plex Mono', monospace; font-size:0.82rem; color:var(--slate); padding-top:3px;}
+  .edu-title{font-weight:600; font-size:1.02rem; margin:0 0 3px;}
+  .edu-sub{color:var(--slate); font-style:italic; font-size:0.92rem;}
+  .edu-score{font-family:'IBM Plex Mono', monospace; font-size:0.88rem; color:var(--green-deep); font-weight:600; white-space:nowrap; text-align:right;}
+
+  @media (max-width:620px){
+    .edu-row{grid-template-columns:1fr; gap:4px;}
+    .edu-score{text-align:left;}
+  }
+
+  /* EXPERIENCE ledger rows */
+  .ledger-list{border:1px solid var(--line); border-radius:2px; overflow:hidden;}
+  .tx-row{
+    display:grid; grid-template-columns:96px 1fr; gap:20px;
+    padding:20px 22px;
+  }
+  .tx-row:nth-child(odd){background:var(--stripe);}
+  .tx-row:nth-child(even){background:#fff;}
+  .tx-row + .tx-row{border-top:1px solid var(--stripe-line);}
+  .tx-date{font-family:'IBM Plex Mono', monospace; font-size:0.8rem; color:var(--green-deep); font-weight:600; padding-top:2px;}
+  .tx-title{font-weight:600; font-size:1rem; margin:0 0 2px;}
+  .tx-org{font-style:italic; color:var(--slate); font-size:0.88rem; margin:0 0 10px;}
+  .tx-list{margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.93rem;}
+  .tx-list li{margin-bottom:4px;}
+
+  @media (max-width:560px){
+    .tx-row{grid-template-columns:1fr;}
+    .tx-date{padding-top:0;}
+  }
+
+  /* PROJECTS */
+  .proj-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+  @media (max-width:700px){.proj-grid{grid-template-columns:1fr;}}
+  .proj-card{
+    background:#fff; border:1px solid var(--line); border-left:3px solid var(--gold);
+    padding:22px 24px; border-radius:2px;
+  }
+  .proj-tag{font-family:'IBM Plex Mono', monospace; font-size:0.7rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--gold);}
+  .proj-card h3{font-family:'Fraunces', serif; font-weight:600; font-size:1.1rem; margin:10px 0 10px;}
+  .proj-card ul{margin:0; padding-left:18px; color:var(--ink-soft); font-size:0.92rem;}
+  .proj-card li{margin-bottom:5px;}
+
+  /* SKILLS */
+  .skill-group{margin-bottom:22px;}
+  .skill-group h4{
+    font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--slate); margin:0 0 12px;
+  }
+  .chips{display:flex; flex-wrap:wrap; gap:9px;}
+  .chip{
+    font-size:0.86rem; background:var(--stripe); border:1px solid var(--stripe-line);
+    padding:7px 13px; border-radius:2px; color:var(--ink);
+  }
+
+  /* CERT + LANG side by side */
+  .two-col{display:grid; grid-template-columns:1.1fr 1fr; gap:34px;}
+  @media (max-width:700px){.two-col{grid-template-columns:1fr;}}
+  .cert-box{
+    background:var(--ink); color:#fff; padding:26px 26px; border-radius:2px;
+    display:flex; gap:18px; align-items:center;
+  }
+  .seal{
+    flex-shrink:0; width:62px; height:62px; border-radius:50%;
+    border:2px solid var(--gold); color:var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono', monospace; font-weight:600; font-size:0.82rem; text-align:center;
+  }
+  .cert-box h4{margin:0 0 4px; font-family:'Fraunces', serif; font-size:1.05rem; font-weight:600;}
+  .cert-box p{margin:0; color:#C9D3DF; font-size:0.88rem;}
+
+  .lang-row{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px dashed var(--stripe-line);}
+  .lang-row:last-child{border-bottom:none;}
+  .lang-name{font-weight:600;}
+  .lang-level{font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color:var(--green-deep); text-transform:uppercase; letter-spacing:0.04em;}
+
+  /* VOLUNTEER */
+  .vol-item{padding:14px 0; border-bottom:1px solid var(--line);}
+  .vol-item:last-child{border-bottom:none;}
+  .vol-item h4{margin:0 0 4px; font-size:0.98rem;}
+  .vol-item p{margin:0; color:var(--ink-soft); font-size:0.9rem;}
+
+  /* FOOTER */
+  footer{
+    background:var(--ink); color:#DDE4EC; padding:52px 0 34px;
+  }
+  footer .wrap{display:flex; flex-direction:column; gap:22px;}
+  .closing-label{font-family:'IBM Plex Mono', monospace; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold);}
+  footer h3{font-family:'Fraunces', serif; font-weight:500; font-size:1.5rem; margin:6px 0 18px; color:#fff;}
+  .foot-links{display:flex; flex-wrap:wrap; gap:22px; font-size:0.9rem;}
+  .foot-links a{text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.3); padding-bottom:2px;}
+  .foot-links a:hover, .foot-links a:focus-visible{border-bottom-color:var(--gold); color:var(--gold);}
+  .fine{font-size:0.78rem; color:#8291A3; margin-top:10px;}
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .55s ease, transform .55s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="nav-mark">M<span>.</span>Abdullah</div>
+    <ul class="nav-links">
+      <li><a href="#education">Education</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<section class="hero wrap">
+  <p class="eyebrow">Statement of Profile</p>
+  <h1 class="name">Muhammad Abdullah</h1>
+  <p class="role">BS Accounting & Finance Graduate — Lahore, Pakistan</p>
+
+  <div class="ledger-card">
+    <p class="ledger-title"><span>Particulars</span><span class="ref">Ref. 2026</span></p>
+    <div class="ledger-row"><span class="ledger-label">Qualification</span><span class="ledger-dots"></span><span class="ledger-value">BS Accounting & Finance, UCP</span></div>
+    <div class="ledger-row"><span class="ledger-label">CGPA</span><span class="ledger-dots"></span><span class="ledger-value">3.80 / 4.00</span></div>
+    <div class="ledger-row"><span class="ledger-label">Professional Cert.</span><span class="ledger-dots"></span><span class="ledger-value">ACCA — 8 Papers Completed</span></div>
+    <div class="ledger-row"><span class="ledger-label">Location</span><span class="ledger-dots"></span><span class="ledger-value">Lahore, Pakistan</span></div>
+    <div class="ledger-row"><span class="ledger-label">Email</span><span class="ledger-dots"></span><span class="ledger-value"><a href="mailto:abdullahraiy56@gmail.com">abdullahraiy56@gmail.com</a></span></div>
+    <div class="ledger-row"><span class="ledger-label">Phone</span><span class="ledger-dots"></span><span class="ledger-value">0310&nbsp;4275260</span></div>
+    <div class="ledger-row"><span class="ledger-label">LinkedIn</span><span class="ledger-dots"></span><span class="ledger-value"><a href="https://www.linkedin.com/in/muhammad-abdullah-3b5393418" target="_blank" rel="noopener">/in/muhammad-abdullah</a></span></div>
+  </div>
+
+  <div class="hero-actions">
+    <a class="btn primary" href="mailto:abdullahraiy56@gmail.com">Email Me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/muhammad-abdullah-3b5393418" target="_blank" rel="noopener">View LinkedIn</a>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <p class="lede">Recent BS Accounting & Finance graduate from the University of Central Punjab with a 3.8 CGPA and 8 papers of ACCA completed. Built hands-on experience across three internships spanning Oracle ERP, Odoo ERP, and financial statement preparation — with additional exposure to financial research, ratio analysis, and statistical modeling through academic projects.</p>
+</section>
+
+<section id="education" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Education</h2><span class="sec-rule"></span></div>
+
+  <div class="edu-row">
+    <div class="edu-date">2022 – 2026</div>
+    <div>
+      <p class="edu-title">BS Accounting & Finance</p>
+      <p class="edu-sub">University of Central Punjab, Lahore</p>
+    </div>
+    <div class="edu-score">CGPA 3.80 / 4.00</div>
+  </div>
+
+  <div class="edu-row">
+    <div class="edu-date">2020 – 2022</div>
+    <div>
+      <p class="edu-title">Intermediate — I.Com</p>
+      <p class="edu-sub">Govt. Khawaja Rafique Shaheed College</p>
+    </div>
+    <div class="edu-score">918 / 1100</div>
+  </div>
+
+  <div class="edu-row">
+    <div class="edu-date">2018 – 2020</div>
+    <div>
+      <p class="edu-title">Matriculation — Biology</p>
+      <p class="edu-sub">Govt. High School</p>
+    </div>
+    <div class="edu-score">852 / 1100</div>
+  </div>
+</section>
+
+<section id="experience" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Internships & Experience</h2><span class="sec-rule"></span></div>
+
+  <div class="ledger-list">
+    <div class="tx-row">
+      <div class="tx-date">2025<br>2 Months</div>
+      <div>
+        <p class="tx-title">Accounts Intern — Blessed Textile Mills Ltd.</p>
+        <p class="tx-org">Umar Group of Companies</p>
+        <ul class="tx-list">
+          <li>Worked on Oracle ERP, using the Accounts Receivable (AR) module and preparing Purchase Orders (POs).</li>
+          <li>Assisted in daily accounting and documentation processes.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tx-row">
+      <div class="tx-date">2024<br>2 Months</div>
+      <div>
+        <p class="tx-title">Accounts Intern — DIN Textile Mills Ltd.</p>
+        <p class="tx-org">Basic-level ERP operations</p>
+        <ul class="tx-list">
+          <li>Worked with Odoo ERP software and assisted in accounting and administrative tasks.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tx-row">
+      <div class="tx-date">2023</div>
+      <div>
+        <p class="tx-title">Accounts Intern — Bilal Traders</p>
+        <p class="tx-org">Hardware Business</p>
+        <ul class="tx-list">
+          <li>Assisted in preparing the Balance Sheet, Income Statement, and Cash Flow Statement.</li>
+          <li>Managed inventory records and recorded daily business transactions.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tx-row">
+      <div class="tx-date">University<br>Event</div>
+      <div>
+        <p class="tx-title">Accountant — Marketing Gala</p>
+        <p class="tx-org">University of Central Punjab</p>
+        <ul class="tx-list">
+          <li>Managed financial records, budget monitoring, and cash handling for the event.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Academic Projects</h2><span class="sec-rule"></span></div>
+
+  <div class="proj-grid">
+    <div class="proj-card">
+      <span class="proj-tag">Final Year Research · 2026</span>
+      <h3>Impact of Stock Market on Five Selected Companies in Pakistan</h3>
+      <ul>
+        <li>Conducted empirical financial research using ratio analysis in Microsoft Excel.</li>
+        <li>Applied regression and correlation analysis using IBM SPSS.</li>
+        <li>Collected and interpreted financial data to produce statistical reports and research-based conclusions.</li>
+      </ul>
+    </div>
+    <div class="proj-card">
+      <span class="proj-tag">Cost Analysis</span>
+      <h3>Cost Analysis Project — Bilal Traders</h3>
+      <ul>
+        <li>Performed cost calculation and pricing analysis for a local business.</li>
+        <li>Prepared cost-related reports to support business decision-making.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Skills & Certification</h2><span class="sec-rule"></span></div>
+
+  <div class="two-col">
+    <div>
+      <div class="skill-group">
+        <h4>Financial Analysis</h4>
+        <div class="chips">
+          <span class="chip">Microsoft Excel</span>
+          <span class="chip">IBM SPSS</span>
+          <span class="chip">Financial Statement Preparation</span>
+          <span class="chip">Cost Analysis</span>
+          <span class="chip">Ratio Analysis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>ERP & Business Systems</h4>
+        <div class="chips">
+          <span class="chip">Oracle ERP (Basic)</span>
+          <span class="chip">Odoo ERP (Basic)</span>
+          <span class="chip">Purchase Order Processing</span>
+          <span class="chip">Accounts Receivable</span>
+          <span class="chip">Inventory Management</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4>Office Tools</h4>
+        <div class="chips">
+          <span class="chip">Microsoft Word</span>
+          <span class="chip">Microsoft PowerPoint</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cert-box">
+        <div class="seal">ACCA<br>8 PP</div>
+        <div>
+          <h4>ACCA</h4>
+          <p>8 Papers Completed</p>
+        </div>
+      </div>
+
+      <div style="margin-top:26px;">
+        <h4 style="font-family:'IBM Plex Mono', monospace; font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--slate); margin:0 0 10px;">Languages</h4>
+        <div class="lang-row"><span class="lang-name">Urdu</span><span class="lang-level">Native</span></div>
+        <div class="lang-row"><span class="lang-name">Punjabi</span><span class="lang-level">Native</span></div>
+        <div class="lang-row"><span class="lang-name">English</span><span class="lang-level">Professional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap reveal">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Volunteer & Additional</h2><span class="sec-rule"></span></div>
+  <div class="vol-item">
+    <h4>Volunteer — Zaman Foundation</h4>
+    <p>Participated in community welfare and social development activities.</p>
+  </div>
+  <div class="vol-item">
+    <h4>Volunteer — Shubban Educational Forum</h4>
+    <p>Coordinated student discussion circles at various educational institutions.</p>
+  </div>
+  <div class="vol-item">
+    <h4>Environmental Awareness Volunteer</h4>
+    <p>Participated in Smog Awareness and Plantation Drive campaigns organized by the university.</p>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <p class="closing-label">Closing Balance</p>
+      <h3>Open to accounting & finance opportunities in Lahore and beyond.</h3>
+    </div>
+    <div class="foot-links">
+      <a href="mailto:abdullahraiy56@gmail.com">abdullahraiy56@gmail.com</a>
+      <a href="tel:03104275260">0310 4275260</a>
+      <a href="https://www.linkedin.com/in/muhammad-abdullah-3b5393418" target="_blank" rel="noopener">LinkedIn</a>
+      <span>Lahore, Pakistan</span>
+    </div>
+    <p class="fine">© 2026 Muhammad Abdullah. Statement prepared for professional review.</p>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
